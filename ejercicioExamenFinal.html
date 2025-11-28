@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Estado del Agua</title>
+<style>
+body { font-family: Arial; display:flex; flex-direction:column; align-items:center; margin-top:60px; }
+input, button { padding:8px; font-size:16px; margin:6px; }
+#resultado { margin-top:20px; font-size:20px; }
+</style>
+</head>
+<body>
+<h2>Conversor de Temperatura</h2>
+<input type="number" id="c" placeholder="Temperatura °C">
+<button onclick="procesar()">Calcular</button>
+<div id="resultado"></div>
+<script>
+function procesar() {
+    let c = parseFloat(document.getElementById('c').value)
+    let f = c * 9/5 + 32
+    let estado = ""
+    if (c > 100) { estado = "Gas" }
+    else if (c == 100) { estado = "Condensación" }
+    else if (c < 100 && c > 0) { estado = "Líquido" }
+    else if (c == 0) { estado = "Solidificación" }
+    else { estado = "Sólido" }
+    document.getElementById('resultado').innerHTML = c+" °C = "+f.toFixed(2)+" °F<br>Estado: "+estado
+}
+</script>
+</body>
+</html>
